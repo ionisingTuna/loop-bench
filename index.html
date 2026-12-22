@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A local WAV loop editor with waveform preview and sample-accurate export."><title>Loop Bench</title></head>
+<body><main class="bench">
+  <header><div class="label strip">AUDIO WORKBENCH / 01 <span>V0.1.0</span></div><h1>Loop Bench</h1><p>Find the cut. Hear it repeat. Take the WAV.</p></header>
+  <section class="panel" aria-label="Loop editor">
+    <div class="load" id="drop">
+      <div><label for="file">Choose a WAV file</label><input id="file" type="file" accept=".wav,audio/wav,audio/x-wav" aria-describedby="file-hint"><p id="file-hint">Or drop a WAV here. Audio stays on this device.</p></div>
+      <button type="button" id="demo">Load synth demo</button>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <div id="editor" hidden>
+      <div class="track-info"><h2 id="track"></h2><span id="format" class="label"></span></div>
+      <div class="wave"><svg viewBox="0 0 600 116" preserveAspectRatio="none" aria-hidden="true"><rect id="selected" y="0" height="116"></rect><path id="peaks" vector-effect="non-scaling-stroke"></path><path id="markers" vector-effect="non-scaling-stroke"></path></svg></div>
+      <div class="ticks label"><span>0.00 s</span><span id="duration"></span></div>
+      <div class="controls">
+        <div><label for="start">Start frame</label><input id="start" type="number" step="1" min="0" required><span id="start-time" class="label time"></span></div>
+        <div><label for="end">End frame (exclusive)</label><input id="end" type="number" step="1" min="1" required><span id="end-time" class="label time"></span></div>
+      </div>
+      <div class="sliders">
+        <label for="start-slide">Slide loop start</label><input id="start-slide" type="range" step="1" min="0">
+        <label for="end-slide">Slide loop end</label><input id="end-slide" type="range" step="1" min="1">
+      </div>
+      <div class="transport"><div><button type="button" id="play" class="primary">Play loop</button><button type="button" id="stop" disabled>Stop</button><button type="button" id="whole">Select all</button></div><button type="button" id="export">Export WAV</button></div>
+      <p id="length" class="label length"></p>
+    </div>
+  </section>
+  <footer class="label">LOCAL PROCESSING <span aria-hidden="true">/</span> 16-BIT PCM EXPORT <span aria-hidden="true">/</span> NO ACCOUNT</footer>
+</main><script type="module" src="/app.ts"></script></body></html>
