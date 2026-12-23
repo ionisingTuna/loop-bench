@@ -1,5 +1,8 @@
 # Loop Bench
 
+[Watch the 8 second promo](promo/promo.mp4)
+
+
 A small WAV editor that runs in the browser. Load a local clip, set two points on its waveform, listen to the loop, and export just that slice. There's no server for audio and no upload. The built-in Bench Groove is generated on the device, with no sampled audio.
 ![The waveform shows the second second of the built-in groove selected.](demo.png)
 
