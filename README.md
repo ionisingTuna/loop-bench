@@ -24,3 +24,24 @@ npm run build
 ```
 
 The tests cover decoding PCM, selection bounds, sample-exact stereo export, invalid input, browser playback controls, and reading the exported file back.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Local WAV or built-in demo"] --> B["wave.ts: read or generate sample frames"]
+    B --> C["app.ts: draw waveform and select a frame range"]
+    C --> D["Browser Web Audio: preview and loop"]
+    C --> E["wave.ts: encode selected frames"]
+    E --> F["Download a PCM WAV"]
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    A["Node 20.19+ or 22.12+"] --> B["npm ci"]
+    B --> C["npm run dev: local Vite app"]
+    B --> D["npm run build: type check and bundle"]
+    B --> E["Install Playwright Chromium, then npm test"]
+```
